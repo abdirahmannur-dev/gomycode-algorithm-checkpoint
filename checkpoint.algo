@@ -1,0 +1,46 @@
+// Algorithm: analyse a sentence that ends with a point
+ALGORITHM sentenceAnalysis
+VARIABLES
+    c : character                    // the character being read right now
+    length : integer                 // counts all characters
+    words : integer                  // counts words
+    vowels : integer                 // counts vowels
+BEGIN
+    // 1. Starting values
+    length ← 0
+    words ← 1                        
+    vowels ← 0
+
+    // 2. Read the first character before the loop
+    READ(c)
+
+    // 3. Repeat until we reach the point
+    WHILE (c ≠ '.') DO
+
+        // every character counts toward the length
+        length ← length + 1
+
+        // a space means a new word is starting
+        IF (c = ' ') THEN
+            words ← words + 1
+        END IF
+
+        // check if the character is a vowel (small or capital letter)
+        IF (c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u' OR
+            c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U') THEN
+            vowels ← vowels + 1
+        END IF
+
+        // move to the next character 
+        READ(c)
+
+    END WHILE
+
+    // 4. The loop stops at the point, so we add it to the length here
+    length ← length + 1
+
+    // 5. Show the results
+    WRITE("Length: ", length)
+    WRITE("Words: ", words)
+    WRITE("Vowels: ", vowels)
+END
